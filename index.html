@@ -1,5 +1,218 @@
 <!DOCTYPE html>
-<html>
-<head><title>Hello</title></head>
-<body><h1>Hello from Cloudflare Pages!</h1></body>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task 1 & Task 2 — Cloudflare Pages / DNS</title>
+  <style>
+    :root{
+      --bg1:#0f1724; --bg2:#0b2545; --card:#0f1724cc;
+      --accent1:#ff6a00; --accent2:#ffd166; --muted:#cbd5e1;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(255,106,0,0.06), transparent 8%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      overflow-x: hidden; /* Empêche le scroll horizontal */
+    }
+
+    .shell {
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      border-radius:14px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      padding:18px;
+      box-sizing: border-box;
+      overflow-x: auto; /* Permet le scroll si besoin dans le shell */
+    }
+
+    header {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo {
+      width:64px;
+      height:64px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#071022;
+      font-weight:700;
+      font-size:18px;
+      box-shadow: 0 6px 20px rgba(255,106,0,0.12);
+    }
+    h1{margin:0;color:#fff;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .hero {
+      margin:18px 0 24px;
+      padding:22px;
+      background:linear-gradient(90deg, rgba(255,106,0,0.06), rgba(255,204,102,0.02));
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .hello {
+      font-size:28px;
+      font-weight:700;
+      line-height:1;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .badge {
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:8px 12px;
+      border-radius:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    section {margin-top:14px; display:grid; gap:12px;}
+
+    .card {
+      background: rgba(7,10,20,0.35);
+      border:1px solid rgba(255,255,255,0.02);
+      padding:16px;
+      border-radius:10px;
+    }
+    .card h2 {margin:0 0 8px;color:#fff;font-size:16px}
+    .card p {margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+
+    pre {
+      background:#071022;
+      color:#d6f3ff;
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:13px;
+      margin-top:10px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    code {font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:13px}
+
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    @media(min-width:880px){
+      .grid{grid-template-columns: 1fr 1fr}
+      body{padding:40px;}
+      .shell{padding:28px;}
+    }
+    @media(max-width:600px){
+      html, body { width: 100vw; overflow-x: hidden; }
+      .shell{padding:8px; max-width:100vw;}
+      header{flex-direction:column;align-items:flex-start;}
+      .logo{margin-bottom:8px;}
+      .hero{flex-direction:column;align-items:flex-start;padding:12px;}
+      .hello{font-size:22px;}
+      .badge{font-size:12px;}
+      .card{padding:10px;}
+      h1{font-size:16px;}
+      pre, code { font-size:11px; word-break:break-word; white-space:pre-wrap; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .note {
+      font-size:12px;
+      color:#ffd;
+      opacity:0.9;
+      background: linear-gradient(90deg, rgba(255,106,0,0.04), transparent);
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid rgba(255,106,0,0.06);
+    }
+
+    footer {margin-top:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;}
+    .muted {color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <main class="shell" role="main">
+    <header>
+      <div class="logo">CF</div>
+      <div>
+        <h1>Task 1 & Task 2 — Cloudflare Pages / Basic DNS</h1>
+        <p class="lead">Pragmatic explanation: Task 1 is deployed on Cloudflare Pages (free). Task 2 requires a purchased domain + DNS to Google Cloud.</p>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="hello">Hello from Cloudflare Pages!</div>
+        <div class="badge" style="margin-top:8px">Task 1 — pages.dev (free)</div>
+      </div>
+      <div class="badge">Auto-deployment via GitHub → Cloudflare</div>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Task 1 — Cloudflare Pages (free version)</h2>
+        <p>Direct summary: no need to buy a domain. You deploy your GitHub repo to Cloudflare Pages. Cloudflare gives you a <code>*.pages.dev</code> subdomain. Every <code>git push</code> to the configured branch triggers an automatic build and publish.</p>
+
+        <p><strong>Useful commands:</strong></p>
+        <pre><code>git add .
+git commit -m "update"
+git push origin main
+<!-- Cloudflare detects the push and deploys automatically --></code></pre>
+
+        <p class="note">Your current index.html can stay as a single file (HTML + inline CSS). It's clean for proof of concept.</p>
+      </div>
+
+      <div class="card">
+        <h2>Task 2 — Basic DNS Setup (Google Cloud)</h2>
+        <p>Summary: Task 2 requires a real purchased domain. Then you create DNS records to point to your Google Cloud VM (or other host). Here are basic records to create at your registrar / Cloud DNS:</p>
+
+        <pre><code>A    @     203.0.113.45    TTL 3600    ; IPv4 of your VM (example)
+CNAME www   @               TTL 3600    ; www.yoursite.com -> yoursite.com
+TXT  @     "google-site-verification=xxxxx"  ; Google/email verification</code></pre>
+
+        <p>Replace <code>203.0.113.45</code> with your Google Cloud VM's public IP and <code>yoursite.com</code> with your real domain.</p>
+      </div>
+
+      <div class="card">
+        <h2>Example text to include in your report</h2>
+        <p>Paste this if you need to justify your choices:</p>
+        <pre><code>Task 1: Deployed on Cloudflare Pages using the GitHub repo. Site accessible via &lt;project&gt;.pages.dev. Automatic deployment on each push.
+Task 2: Requires a purchased domain. Basic DNS config (A, CNAME, TXT) pointing to a Google Cloud VM serving the static site.</code></pre>
+      </div>
+
+      <div class="card">
+        <h2>Quick reminders (no BS)</h2>
+        <ul style="margin:8px 0 0 18px;color:var(--muted);line-height:1.5">
+          <li>Cloudflare Pages = free + auto SSL + pages.dev.</li>
+          <li>For a custom domain (ex: yoursite.com) you must buy it — no reliable free trick.</li>
+          <li>Task 2 = DNS config + IP/VM; check TTL and propagation (few minutes to 24h depending on registrar).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">Single-file — inline CSS. Push and Cloudflare does the rest.</div>
+      <div class="muted">Need a more minimal version? Let me know.</div>
+    </footer>
+  </main>
+</body>
 </html>
